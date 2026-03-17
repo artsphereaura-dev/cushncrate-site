@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CushnCrate</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f7f7f7}
+header{background:#ff6f91;color:#fff;padding:15px;text-align:center;font-size:24px}
+.container{padding:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card{background:#fff;padding:10px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.card img{width:100%;border-radius:10px}
+button{background:#ff6f91;color:#fff;border:none;padding:10px;width:100%;margin-top:5px;border-radius:5px;cursor:pointer}
+#adminPanel{display:none;background:#fff;padding:20px;margin-top:20px;border-radius:10px}
+input{width:100%;padding:8px;margin-top:5px}
+</style>
+
+</head>
+<body>
+
+<header>CushnCrate 🧸</header>
+
+<div class="container">
+
+<h2>Products</h2>
+<div class="products" id="productList"></div>
+
+<h2>Admin Login</h2>
+<input type="password" id="adminPass" placeholder="Enter password">
+<button onclick="login()">Login</button>
+
+<div id="adminPanel">
+<h3>Add Product</h3>
+<input id="pname" placeholder="Product name">
+<input id="pprice" placeholder="Price">
+<input id="pimg" placeholder="Image URL">
+<button onclick="addProduct()">Add Product</button>
+</div>
+
+</div>
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("products")) || [
+{name:"Teddy Bear",price:499,img:"https://i.imgur.com/3QfQZ6K.png"},
+{name:"Cute Panda",price:699,img:"https://i.imgur.com/8Km9tLL.png"}
+];
+
+function save(){
+localStorage.setItem("products",JSON.stringify(products));
+}
+
+function render(){
+let html="";
+products.forEach((p,i)=>{
+html+=`
+<div class='card'>
+<img src='${p.img}'>
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button onclick="order('${p.name}',${p.price})">Order on WhatsApp</button>
+</div>
+`;
+});
+document.getElementById("productList").innerHTML=html;
+}
+
+function order(name,price){
+let msg=`Order Details:%0AProduct: ${name}%0APrice: ₹${price}`;
+window.open(`https://wa.me/918492831088?text=${msg}`);
+}
+
+function login(){
+let pass=document.getElementById("adminPass").value;
+if(pass==="vika@1375"){
+document.getElementById("adminPanel").style.display="block";
+alert("Login Successful");
+}else{
+alert("Wrong Password");
+}
+}
+
+function addProduct(){
+let name=document.getElementById("pname").value;
+let price=document.getElementById("pprice").value;
+let img=document.getElementById("pimg").value;
+
+products.push({name,price,img});
+save();
+render();
+
+alert("Product Added");
+}
+
+render();
+
+</script>
+
+</body>
+</html>
